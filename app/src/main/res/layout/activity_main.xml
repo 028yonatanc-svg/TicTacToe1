@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#121212"
+    tools:context=".MainActivity">
+
+    <!-- Scoreboard -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="16dp">
+
+        <TextView
+            android:id="@+id/player_x_score"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/player_x_score_label"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/player_o_score"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/player_o_score_label"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tie_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ties: 0"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:layout_margin="8dp"/>
+    </LinearLayout>
+
+    <!-- Game Board -->
+    <androidx.gridlayout.widget.GridLayout
+        android:id="@+id/gridLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:background="#333333"
+        tools:ignore="ExtraText">
+
+        <!-- Row 0 -->
+        <Button
+            android:id="@+id/btn00"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="0"
+            app:layout_column="0"
+            android:onClick="onCellClick"
+            android:tag="00"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn01"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="0"
+            app:layout_column="1"
+            android:onClick="onCellClick"
+            android:tag="01"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn02"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="0"
+            app:layout_column="2"
+            android:onClick="onCellClick"
+            android:tag="02"
+            android:layout_margin="2dp"/>
+
+        <!-- Row 1 -->
+        <Button
+            android:id="@+id/btn10"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="1"
+            app:layout_column="0"
+            android:onClick="onCellClick"
+            android:tag="10"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn11"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="1"
+            app:layout_column="1"
+            android:onClick="onCellClick"
+            android:tag="11"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn12"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="1"
+            app:layout_column="2"
+            android:onClick="onCellClick"
+            android:tag="12"
+            android:layout_margin="2dp"/>
+
+        <!-- Row 2 -->
+        <Button
+            android:id="@+id/btn20"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="2"
+            app:layout_column="0"
+            android:onClick="onCellClick"
+            android:tag="20"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn21"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="2"
+            app:layout_column="1"
+            android:onClick="onCellClick"
+            android:tag="21"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btn22"
+            style="@style/TicTacToeButton"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_row="2"
+            app:layout_column="2"
+            android:onClick="onCellClick"
+            android:tag="22"
+            android:layout_margin="2dp"/>
+    </androidx.gridlayout.widget.GridLayout>
+
+    <!-- Reset Button -->
+    <Button
+        android:id="@+id/resetButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:onClick="resetGame"
+        android:text="@string/reset_game" />
+
+</LinearLayout>
